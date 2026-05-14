@@ -1,0 +1,6 @@
+apiVersion: v2
+name: kotlin-fintech-starter
+description: Production-oriented Kotlin JVM fintech service starter
+version: 0.1.0
+appVersion: "0.1.0"
+type: application

@@ -1,0 +1,33 @@
+complexity:
+  LongMethod:
+    active: true
+    allowedLines: 80
+  TooManyFunctions:
+    active: true
+    allowedFunctionsPerFile: 25
+  LongParameterList:
+    active: true
+    allowedFunctionParameters: 7
+    allowedConstructorParameters: 9
+
+style:
+  MagicNumber:
+    active: false
+  ForbiddenComment:
+    active: true
+  ReturnCount:
+    active: true
+    max: 4
+
+potential-bugs:
+  UnsafeCallOnNullableType:
+    active: true
+  LateinitUsage:
+    active: true
+    ignoreOnClassesPattern: ""
+
+exceptions:
+  TooGenericExceptionThrown:
+    active: false
+  SwallowedException:
+    active: true

@@ -1,0 +1,102 @@
+openapi: 3.1.0
+info:
+  title: Kotlin Fintech Starter API
+  version: 0.1.0
+paths:
+  /payments:
+    post:
+      summary: Create and authorize a payment
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            minLength: 16
+            maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePaymentRequest'
+      responses:
+        '201':
+          description: Payment authorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentResponse'
+        '200':
+          description: Idempotent replay
+          headers:
+            Idempotent-Replay:
+              schema:
+                type: string
+        '400':
+          description: Invalid request
+        '422':
+          description: Payment declined
+  /payments/{id}:
+    get:
+      summary: Get a payment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Payment
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentResponse'
+        '404':
+          description: Not found
+components:
+  schemas:
+    CreatePaymentRequest:
+      type: object
+      required: [debtorAccountId, creditorAccountId, amount, currency]
+      properties:
+        debtorAccountId:
+          type: string
+          format: uuid
+        creditorAccountId:
+          type: string
+          format: uuid
+        amount:
+          type: string
+          example: '10.00'
+        currency:
+          type: string
+          example: EUR
+    PaymentResponse:
+      type: object
+      required: [id, debtorAccountId, creditorAccountId, amount, currency, status, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        debtorAccountId:
+          type: string
+          format: uuid
+        creditorAccountId:
+          type: string
+          format: uuid
+        amount:
+          type: string
+        currency:
+          type: string
+        status:
+          type: string
+          enum: [REQUESTED, AUTHORIZED, DECLINED]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
