@@ -12,7 +12,7 @@ The first client should be easy to run locally without Android Studio, emulator 
 
 ## Decision
 
-Add `apps/desktop-client` as a Kotlin/JVM desktop client using Swing and the JDK HTTP client.
+Add `composeApp/desktop-client` as a Kotlin/JVM desktop client using Swing and the JDK HTTP client.
 
 The app calls:
 

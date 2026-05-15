@@ -24,5 +24,5 @@ val includeDesktopClient = gradle.startParameter.projectProperties["includeDeskt
 
 if (includeDesktopClient) {
     include(":desktop-client")
-    project(":desktop-client").projectDir = file("apps/desktop-client")
+    project(":desktop-client").projectDir = file("composeApp")
 }

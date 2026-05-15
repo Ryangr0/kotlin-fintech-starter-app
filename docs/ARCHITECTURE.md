@@ -89,7 +89,7 @@ Future improvement:
 
 ## Client app
 
-The repository includes `apps/desktop-client`, a Kotlin/JVM desktop client that talks to the backend over HTTP.
+The repository includes `composeApp/desktop-client`, a Kotlin/JVM desktop client that talks to the backend over HTTP.
 
 Current client boundaries:
 

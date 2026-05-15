@@ -9,7 +9,7 @@ export PATH := $(ANDROID_TOOLS_PATH)
 .PHONY: build test check run client-run client-dist client-android-assemble client-android-install client-android-install-device client-android-install-emulator client-android-emulator client-android-avds client-android-devices client-android-reverse client-android-unreverse client-android-doctor db-up db-down image sbom
 
 APP_PORT ?= 8080
-ANDROID_CLIENT_APK=apps/desktop-client/build/outputs/apk/debug/desktop-client-debug.apk
+ANDROID_CLIENT_APK=composeApp/build/outputs/apk/debug/desktop-client-debug.apk
 
 build:
 	./gradlew clean :build --no-daemon

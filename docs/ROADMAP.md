@@ -137,7 +137,7 @@ Deliverables:
 
 ### Client Phase 1 — Kotlin desktop MVP
 
-- [x] Add a Kotlin/JVM desktop app in `apps/desktop-client`.
+- [x] Add a Kotlin/JVM desktop app in `composeApp/desktop-client`.
 - [x] Call backend health endpoint.
 - [x] Create payments with an `Idempotency-Key` header.
 - [x] Fetch payment by ID.

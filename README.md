@@ -62,7 +62,7 @@ Run the backend first, then launch the desktop app:
 make client-run
 ```
 
-The client lives in `apps/desktop-client` and now uses a shared Compose Multiplatform UI for desktop and Android. It can check backend health, create idempotent payments, and fetch payments by ID. The desktop target defaults to `http://localhost:8080`; the Android target defaults to `http://10.0.2.2:8080` for emulator use. See [`docs/CLIENT_APP.md`](docs/CLIENT_APP.md).
+The client lives in `composeApp/desktop-client` and now uses a shared Compose Multiplatform UI for desktop and Android. It can check backend health, create idempotent payments, and fetch payments by ID. The desktop target defaults to `http://localhost:8080`; the Android target defaults to `http://10.0.2.2:8080` for emulator use. See [`docs/CLIENT_APP.md`](docs/CLIENT_APP.md).
 
 Build the Android debug APK with:
 
@@ -120,7 +120,7 @@ src/main/kotlin/com/ryangr0/fintechstarter
   application/  Use cases, ports, transaction boundary
   adapter/      HTTP, persistence, external systems
   config/       Spring wiring
-apps/desktop-client
+composeApp/desktop-client
   Compose Multiplatform desktop and Android client
 src/main/resources/db/migration
   Flyway migrations

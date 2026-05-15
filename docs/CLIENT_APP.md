@@ -1,6 +1,6 @@
 # Compose Multiplatform Client App
 
-This repository includes a shared Compose Multiplatform client in `apps/desktop-client` that targets both desktop and Android while talking to the backend payment API.
+This repository includes a shared Compose Multiplatform client in `composeApp/desktop-client` that targets both desktop and Android while talking to the backend payment API.
 
 The current client stack is intentionally modern and shared-first:
 
@@ -135,7 +135,7 @@ Platform defaults:
 ## Client architecture
 
 ```text
-apps/desktop-client/src/commonMain/kotlin/com/ryangr0/fintechstarter/client
+composeApp/desktop-client/src/commonMain/kotlin/com/ryangr0/fintechstarter/client
   api/
     Models.kt
     PaymentsApiClient.kt
@@ -144,9 +144,9 @@ apps/desktop-client/src/commonMain/kotlin/com/ryangr0/fintechstarter/client
   ui/
     App.kt
     ClientAppViewModel.kt
-apps/desktop-client/src/desktopMain/kotlin/com/ryangr0/fintechstarter/client
+composeApp/desktop-client/src/desktopMain/kotlin/com/ryangr0/fintechstarter/client
   Main.kt
-apps/desktop-client/src/androidMain/kotlin/com/ryangr0/fintechstarter/client
+composeApp/desktop-client/src/androidMain/kotlin/com/ryangr0/fintechstarter/client
   MainActivity.kt
 ```
 

@@ -7,7 +7,7 @@ graph TD
 
   %% ── Client Applications ──────────────────────────────────────────────
   subgraph CLIENTS["Client Applications"]
-    subgraph CMP["Compose Multiplatform — apps/desktop-client"]
+    subgraph CMP["Compose Multiplatform — composeApp/desktop-client"]
       COMMON["commonMain\nShared UI · ViewModel · Validation"]
       DESKTOP["desktopMain\nJVM Desktop · localhost:8080"]
       DROID["androidMain\nAndroid · 10.0.2.2:8080"]

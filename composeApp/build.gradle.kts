@@ -11,6 +11,13 @@ import java.util.Properties
 group = "com.ryangr0"
 version = "0.1.0-SNAPSHOT"
 
+// IDE tooling workaround: the Compose Desktop 'dev' (hot-reload) compilation and the
+// desktopMain Java compilation produce NO-SOURCE when no dedicated sources exist, so
+// Gradle never creates their output directories. The IDE references these paths in its
+// project model and reports "couldn't resolve dependency" when they're absent.
+layout.buildDirectory.dir("classes/java/desktopMain").get().asFile.mkdirs()
+layout.buildDirectory.dir("classes/kotlin/desktop/dev").get().asFile.mkdirs()
+
 val desktopMainClass = "com.ryangr0.fintechstarter.client.MainKt"
 
 val hasAndroidSdk = providers.environmentVariable("ANDROID_HOME").isPresent ||
