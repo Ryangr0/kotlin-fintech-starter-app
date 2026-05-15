@@ -6,6 +6,7 @@ import com.ryangr0.fintechstarter.domain.model.LedgerEntryId
 import com.ryangr0.fintechstarter.domain.model.Payment
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate
 import org.springframework.stereotype.Repository
+import java.sql.Timestamp
 import java.time.Clock
 
 @Repository
@@ -38,7 +39,7 @@ class JdbcLedgerRepository(
                 "amount" to payment.amount.amount,
                 "currency" to payment.amount.currency.value,
                 "direction" to direction.name,
-                "createdAt" to clock.instant(),
+                "createdAt" to Timestamp.from(clock.instant()),
             ),
         )
     }

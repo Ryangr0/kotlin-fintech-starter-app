@@ -6,5 +6,6 @@ out/
 .DS_Store
 .env
 *.log
+local.properties
 postgres-data/
 grafana-data/

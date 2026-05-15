@@ -13,6 +13,7 @@ import org.springframework.jdbc.core.namedparam.MapSqlParameterSource
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate
 import org.springframework.stereotype.Repository
 import java.sql.ResultSet
+import java.sql.Timestamp
 import java.util.UUID
 
 @Repository
@@ -57,8 +58,8 @@ class JdbcPaymentRepository(
                 .addValue("currency", payment.amount.currency.value)
                 .addValue("status", payment.status.name)
                 .addValue("idempotencyKey", idempotencyKey.value)
-                .addValue("createdAt", payment.createdAt)
-                .addValue("updatedAt", payment.updatedAt),
+                .addValue("createdAt", Timestamp.from(payment.createdAt))
+                .addValue("updatedAt", Timestamp.from(payment.updatedAt)),
         )
         return payment
     }
@@ -73,7 +74,7 @@ class JdbcPaymentRepository(
             mapOf(
                 "id" to payment.id.value,
                 "status" to payment.status.name,
-                "updatedAt" to payment.updatedAt,
+                "updatedAt" to Timestamp.from(payment.updatedAt),
             ),
         )
         return payment

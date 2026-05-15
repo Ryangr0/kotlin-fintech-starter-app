@@ -20,5 +20,9 @@ dependencyResolutionManagement {
 
 rootProject.name = "kotlin-fintech-starter"
 
-include(":desktop-client")
-project(":desktop-client").projectDir = file("apps/desktop-client")
+val includeDesktopClient = gradle.startParameter.projectProperties["includeDesktopClient"] != "false"
+
+if (includeDesktopClient) {
+    include(":desktop-client")
+    project(":desktop-client").projectDir = file("apps/desktop-client")
+}

@@ -1,13 +1,29 @@
 plugins {
+    alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.multiplatform)
-    alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
 }
 
+import java.util.Properties
+
 group = "com.ryangr0"
 version = "0.1.0-SNAPSHOT"
+
+val desktopMainClass = "com.ryangr0.fintechstarter.client.MainKt"
+
+val hasAndroidSdk = providers.environmentVariable("ANDROID_HOME").isPresent ||
+    providers.environmentVariable("ANDROID_SDK_ROOT").isPresent ||
+    rootProject.file("local.properties").let { localProperties ->
+        if (!localProperties.exists()) {
+            false
+        } else {
+            Properties().apply {
+                localProperties.inputStream().use(::load)
+            }.getProperty("sdk.dir")?.isNotBlank() == true
+        }
+    }
 
 kotlin {
     androidTarget()
@@ -50,6 +66,12 @@ kotlin {
                 implementation(compose.desktop.currentOs)
                 implementation(libs.ktor.client.cio)
                 implementation(libs.kotlinx.coroutines.swing)
+                implementation(libs.slf4j.simple)
+            }
+        }
+        val desktopTest by getting {
+            dependencies {
+                implementation(libs.slf4j.simple)
             }
         }
     }
@@ -83,9 +105,17 @@ android {
     }
 }
 
+if (!hasAndroidSdk) {
+    tasks.configureEach {
+        if (name == "test" || name == "allTests" || name.endsWith("UnitTest") || name.endsWith("AndroidTest")) {
+            enabled = false
+        }
+    }
+}
+
 compose.desktop {
     application {
-        mainClass = "com.ryangr0.fintechstarter.client.MainKt"
+        mainClass = desktopMainClass
         nativeDistributions {
             packageName = "kotlin-fintech-starter-client"
             packageVersion = project.version.toString()

@@ -14,6 +14,7 @@ import java.math.BigDecimal
 import java.util.Currency
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import io.ktor.serialization.kotlinx.json.json
 
 class PaymentsApiClient(
     baseUrl: String,
@@ -134,14 +135,12 @@ internal val networkJson = Json {
     prettyPrint = false
 }
 
-internal fun createPlatformHttpClient(): HttpClient = HttpClient(platformHttpEngine()) {
+internal fun createPlatformHttpClient(): HttpClient = HttpClient {
     expectSuccess = false
     install(ContentNegotiation) {
         json(networkJson)
     }
 }
-
-expect fun platformHttpEngine(): io.ktor.client.engine.HttpClientEngineFactory<*>
 
 private fun CreatePaymentRequest.normalized(): CreatePaymentRequest = CreatePaymentRequest(
     debtorAccountId = debtorAccountId.trim(),
@@ -164,7 +163,7 @@ private fun String.ensureTrailingSlash(): String = if (endsWith('/')) this else 
 
 private fun String.isUuid(): Boolean {
     val uuidPattern = Regex(
-        pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$",
+        pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
     )
     return uuidPattern.matches(trim())
 }

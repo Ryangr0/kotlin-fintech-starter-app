@@ -12,7 +12,7 @@ It is intentionally opinionated:
 - Ledger-entry persistence model
 - Actuator health and Prometheus metrics
 - Docker, Compose, Helm, GitHub Actions
-- Kotlin desktop client app for exercising the backend API
+- Kotlin Compose Multiplatform client for desktop and Android
 - detekt, ktlint, Kover, CycloneDX SBOM
 - ADRs, runbook, engineering standards, and roadmap
 
@@ -54,15 +54,47 @@ Repeat the same request with the same idempotency key. The response should inclu
 Idempotent-Replay: true
 ```
 
-## Kotlin desktop client
+## Compose client
 
-Run the backend first, then launch the client app:
+Run the backend first, then launch the desktop app:
 
 ```bash
 make client-run
 ```
 
-The client lives in `apps/desktop-client` and can check backend health, create idempotent payments, and fetch payments by ID. See [`docs/CLIENT_APP.md`](docs/CLIENT_APP.md).
+The client lives in `apps/desktop-client` and now uses a shared Compose Multiplatform UI for desktop and Android. It can check backend health, create idempotent payments, and fetch payments by ID. The desktop target defaults to `http://localhost:8080`; the Android target defaults to `http://10.0.2.2:8080` for emulator use. See [`docs/CLIENT_APP.md`](docs/CLIENT_APP.md).
+
+Build the Android debug APK with:
+
+```bash
+make client-android-assemble
+```
+
+Install it onto a running emulator or connected phone with:
+
+```bash
+make client-android-install
+```
+
+If both a phone and an emulator are connected, use the explicit target:
+
+```bash
+make client-android-install-device
+# or
+make client-android-install-emulator
+```
+
+For a USB-connected phone, tunnel the backend port first so the app can use `http://localhost:8080`:
+
+```bash
+make client-android-reverse
+```
+
+Check your Android device visibility and local SDK wiring with:
+
+```bash
+make client-android-doctor
+```
 
 ## Local observability stack
 
@@ -89,7 +121,7 @@ src/main/kotlin/com/ryangr0/fintechstarter
   adapter/      HTTP, persistence, external systems
   config/       Spring wiring
 apps/desktop-client
-  Kotlin/JVM desktop client for the backend API
+  Compose Multiplatform desktop and Android client
 src/main/resources/db/migration
   Flyway migrations
 docs

@@ -10,12 +10,21 @@ plugins {
     alias(libs.plugins.spring.dependency.management)
     alias(libs.plugins.detekt)
     alias(libs.plugins.kover)
-    alias(libs.plugins.cyclonedx)
+    alias(libs.plugins.cyclonedx) apply false
     alias(libs.plugins.ktlint)
 }
 
 group = "com.ryangr0"
 version = "0.1.0-SNAPSHOT"
+
+val enableCycloneDx =
+    gradle.startParameter.taskNames.any { taskName ->
+        "cyclonedx" in taskName.lowercase()
+    }
+
+if (enableCycloneDx) {
+    apply(plugin = "org.cyclonedx.bom")
+}
 
 java {
     toolchain {
@@ -51,6 +60,12 @@ dependencies {
 
 tasks.withType<Test> {
     useJUnitPlatform()
+}
+
+tasks.named<Test>("test") {
+    if (findProject(":desktop-client") != null) {
+        dependsOn(":desktop-client:desktopTest")
+    }
 }
 
 detekt {

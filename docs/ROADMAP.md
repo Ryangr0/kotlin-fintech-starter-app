@@ -146,9 +146,9 @@ Deliverables:
 ### Client Phase 2 — API contract hardening
 
 - [ ] Generate a typed client from `docs/api/openapi.yaml`.
-- [ ] Replace manual JSON with generated serialization or Ktor Client + `kotlinx.serialization`.
-- [ ] Share request/response models through a dedicated Kotlin module.
-- [ ] Add client tests around idempotency replay and error rendering.
+- [x] Replace manual JSON with generated serialization or Ktor Client + `kotlinx.serialization`.
+- [x] Share request/response models through a dedicated Kotlin module.
+- [x] Add client tests around idempotency replay and error rendering.
 - [ ] Add a staging backend profile.
 
 ### Client Phase 3 — Product-grade UI
@@ -161,7 +161,7 @@ Deliverables:
 
 ### Client Phase 4 — Multiplatform expansion
 
-- [ ] Evaluate Compose Multiplatform for desktop/mobile shared UI.
-- [ ] Add Android target if mobile is required.
+- [x] Evaluate Compose Multiplatform for desktop/mobile shared UI.
+- [x] Add Android target if mobile is required.
 - [ ] Add platform-specific secure storage.
 - [ ] Add release packaging/signing pipeline.

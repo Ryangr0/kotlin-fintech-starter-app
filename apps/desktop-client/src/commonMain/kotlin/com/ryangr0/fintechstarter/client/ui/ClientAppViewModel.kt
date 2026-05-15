@@ -60,6 +60,21 @@ class ClientAppViewModel(
 
     fun refreshIdempotencyKey() = mutate { copy(idempotencyKey = newIdempotencyKey()) }
 
+    fun useDesktopLocalBaseUrl() = applyBaseUrlPreset(
+        url = "http://localhost:8080",
+        detail = "Using localhost. Best for desktop or Android over adb reverse.",
+    )
+
+    fun useAndroidEmulatorBaseUrl() = applyBaseUrlPreset(
+        url = "http://10.0.2.2:8080",
+        detail = "Using the Android emulator bridge at 10.0.2.2.",
+    )
+
+    fun useLanBaseUrl() = applyBaseUrlPreset(
+        url = "http://192.168.1.10:8080",
+        detail = "Using a sample LAN address. Replace it with this workstation's real IP when testing over Wi-Fi.",
+    )
+
     fun checkHealth() {
         submit("Checking backend health") { client ->
             client.health()
@@ -84,6 +99,18 @@ class ClientAppViewModel(
         submit("Fetching payment") { client ->
             client.getPayment(_uiState.value.paymentId)
         }
+    }
+
+    private fun applyBaseUrlPreset(
+        url: String,
+        detail: String,
+    ) {
+        mutate { copy(baseUrl = url) }
+        appendLog(
+            title = "Connection preset",
+            detail = detail,
+            tone = LogTone.Neutral,
+        )
     }
 
     private fun submit(

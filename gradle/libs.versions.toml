@@ -5,18 +5,19 @@ composeMultiplatform = "1.11.0"
 springBoot = "4.0.6"
 springDependencyManagement = "1.1.7"
 detekt = "2.0.0-alpha.3"
-kover = "0.9.1"
+kover = "0.9.8"
 cyclonedx = "3.2.4"
 ktlintGradle = "14.2.0"
-kotlinxCoroutines = "1.10.2"
-kotlinxSerialization = "1.9.0"
-ktor = "3.4.3"
-androidxActivityCompose = "1.10.1"
-androidxCore = "1.16.0"
+kotlinxCoroutines = "1.11.0"
+kotlinxSerialization = "1.11.0"
+ktor = "3.5.0"
+androidxActivityCompose = "1.13.0"
+androidxCore = "1.18.0"
 jetbrainsLifecycle = "2.11.0-beta01"
 jetbrainsNavigation = "2.9.2"
-mockk = "1.14.6"
-testcontainers = "1.21.3"
+mockk = "1.14.9"
+testcontainers = "1.21.4"
+slf4j = "2.0.18"
 
 [libraries]
 jackson-module-kotlin = { module = "com.fasterxml.jackson.module:jackson-module-kotlin" }
@@ -35,9 +36,15 @@ ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negoti
 ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktor" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidxActivityCompose" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidxCore" }
+jetbrains-compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeMultiplatform" }
+jetbrains-compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "composeMultiplatform" }
+jetbrains-compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeMultiplatform" }
+jetbrains-compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMultiplatform" }
+jetbrains-compose-ui-tooling-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "composeMultiplatform" }
 jetbrains-lifecycle-viewmodel-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "jetbrainsLifecycle" }
 jetbrains-navigation-compose = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "jetbrainsNavigation" }
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }
 testcontainers-junit = { module = "org.testcontainers:junit-jupiter", version.ref = "testcontainers" }
 testcontainers-postgresql = { module = "org.testcontainers:postgresql", version.ref = "testcontainers" }
 

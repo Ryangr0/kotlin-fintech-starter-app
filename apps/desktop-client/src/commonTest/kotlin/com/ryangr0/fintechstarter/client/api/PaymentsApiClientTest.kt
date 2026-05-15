@@ -127,7 +127,6 @@ class PaymentsApiClientTest {
                       "updatedAt": "2026-01-01T00:00:00Z"
                     }
                 """.trimIndent(),
-                extraHeaders = headersOf("Idempotent-Replay", "false"),
             ),
         )
 
@@ -141,7 +140,6 @@ class PaymentsApiClientTest {
     private fun mockHttpClient(
         status: HttpStatusCode = HttpStatusCode.OK,
         body: String = "{}",
-        extraHeaders: io.ktor.http.Headers = headersOf(),
     ): HttpClient = HttpClient(
         MockEngine { _ ->
             respond(
@@ -150,7 +148,7 @@ class PaymentsApiClientTest {
                 headers = headersOf(
                     HttpHeaders.ContentType,
                     ContentType.Application.Json.toString(),
-                ) + extraHeaders,
+                ),
             )
         },
     ) {
