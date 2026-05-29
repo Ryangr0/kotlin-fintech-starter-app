@@ -15,7 +15,7 @@ androidxActivityCompose = "1.13.0"
 androidxCore = "1.18.0"
 jetbrainsLifecycle = "2.11.0-beta01"
 jetbrainsNavigation = "2.9.2"
-mockk = "1.14.9"
+mockk = "1.14.11"
 testcontainers = "1.21.4"
 slf4j = "2.0.18"
 
