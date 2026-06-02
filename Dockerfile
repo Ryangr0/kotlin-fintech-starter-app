@@ -3,7 +3,7 @@ WORKDIR /workspace
 COPY . .
 RUN gradle clean bootJar --no-daemon
 
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 RUN addgroup -S app && adduser -S app -G app
 WORKDIR /app
 COPY --from=build /workspace/build/libs/*.jar app.jar
